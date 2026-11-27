@@ -32,6 +32,7 @@ def send_email(to, subject, html, text="", attachments=None, bcc=None):
         headers={
             "Authorization": f"Bearer {config.RESEND_API_KEY}",
             "Content-Type": "application/json",
+            "User-Agent": "INSPECURE-Mailer/1.0",
         },
         method="POST",
     )
