@@ -40,7 +40,7 @@ def get_rekap_data(bulan_kedepan=None, hanya_belum_terkirim=False):
         JOIN tbl_master_perusahaan mp ON a.id_perusahaan = mp.id_perusahaan
         WHERE a.tgl_expired IS NOT NULL
           AND a.tgl_expired BETWEEN
-              DATE_FORMAT(DATE_ADD(CURDATE(), INTERVAL 1 MONTH), '%%Y-%%m-01')
+              DATE_ADD(LAST_DAY(CURDATE()), INTERVAL 1 DAY)
               AND LAST_DAY(DATE_ADD(CURDATE(), INTERVAL %s MONTH))
     """
     if hanya_belum_terkirim:
